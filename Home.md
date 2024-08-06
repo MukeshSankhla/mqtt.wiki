@@ -31,7 +31,8 @@ from gmqtt import Client as MQTTClient
 import logging
 import json
 
-logging.basicConfig(level=logging.INFO)`
+logging.basicConfig(level=logging.INFO)
+`
 
 'logging.basicConfig(level=logging.INFO)': Sets up logging to output informational messages.
 
