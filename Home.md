@@ -24,11 +24,12 @@ This repository contains a Python application that connects to a Mosquitto MQTT 
 * The mqtt_reader.py script uses the gmqtt library to connect to the Mosquitto MQTT broker and listen for messages on the /events topic. The on_message function is called when a message is received, and it prints the sensor value to the console.
 * The docker-compose.yml file defines the services for the Mosquitto MQTT broker and the mqtt_reader application. The Dockerfile defines the build process for the mqtt_reader image.
 
-`
-import asyncio
+`import asyncio
 from gmqtt import Client as MQTTClient
 import logging
 import json
 
-logging.basicConfig(level=logging.INFO)
-`
+logging.basicConfig(level=logging.INFO)`
+* 'logging.basicConfig(level=logging.INFO)': Sets up logging to output informational messages.
+* on_connect: Callback function triggered when the client connects to the broker. It logs the connection and subscribes to the /events topic with a Quality of Service (QoS) level of 0.
+* on_message: Callback function triggered when a message is received. It decodes the payload, parses the JSON data, logs, and prints the sensor_value.
