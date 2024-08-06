@@ -26,13 +26,13 @@ This repository contains a Python application that connects to a Mosquitto MQTT 
 
 ### mqtt_reader.py
 The script is designed to connect to an MQTT broker, subscribe to a topic, and handle incoming messages asynchronously. 
-`import asyncio
+(({import asyncio
 from gmqtt import Client as MQTTClient
 import logging
 import json
 
 logging.basicConfig(level=logging.INFO)
-`
+}))
 
 'logging.basicConfig(level=logging.INFO)': Sets up logging to output informational messages.
 
