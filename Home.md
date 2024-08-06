@@ -31,8 +31,7 @@ from gmqtt import Client as MQTTClient
 import logging
 import json
 
-logging.basicConfig(level=logging.INFO)
-`
+logging.basicConfig(level=logging.INFO)`
 
 'logging.basicConfig(level=logging.INFO)': Sets up logging to output informational messages.
 
@@ -45,8 +44,7 @@ async def on_message(client, topic, payload, qos, properties):
     sensor_data = json.loads(message)
     sensor_value = sensor_data["sensor_value"]
     logging.info(f"Received sensor value: {sensor_value}")
-    print(f"Received sensor value: {sensor_value}")
-`
+    print(f"Received sensor value: {sensor_value}")`
 * on_connect: Callback function triggered when the client connects to the broker. It logs the connection and subscribes to the /events topic with a Quality of Service (QoS) level of 0.
 * on_message: Callback function triggered when a message is received. It decodes the payload, parses the JSON data, logs, and prints the sensor_value.
 
@@ -69,8 +67,7 @@ async def on_message(client, topic, payload, qos, properties):
     finally:
         logging.info('Disconnecting from MQTT broker...')
         await client.disconnect()
-        logging.info('Disconnected from MQTT broker.')
-`
+        logging.info('Disconnected from MQTT broker.')`
 * main: The main function that sets up and runs the MQTT client.
 * Creates the MQTT client with the ID "client-id".
 * Sets up the on_connect and on_message callbacks.
@@ -81,6 +78,5 @@ async def on_message(client, topic, payload, qos, properties):
 `if __name__ == '__main__':
     logging.info('Starting main...')
     asyncio.run(main())
-    logging.info('Main finished.')
-`
+    logging.info('Main finished.')`
 * Entry Point: If the script is executed directly, it starts the main function using asyncio.run.*
